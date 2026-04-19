@@ -1,0 +1,8 @@
+node_modules/
+play-frontend/node_modules/
+play-backend/node_modules/
+
+.env
+dist
+build
+.vite
