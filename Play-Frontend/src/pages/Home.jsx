@@ -6,33 +6,34 @@ const Home = () => {
   const [videos, setVideos] = useState([])
   const [nextPageToken, setNextPageToken] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [initialLoading, setInitialLoading] = useState(true) // 👈 new
 
   const loaderRef = useRef(null)
 
   const fetchVideos = async (token = "") => {
 
-      setLoading(true)
+    setLoading(true)
 
-      const res = await fetch(
-        `http://localhost:5000/videos/home?pageToken=${token}`
-      )
+    const res = await fetch(
+      `http://localhost:5000/videos/home?pageToken=${token}`
+    )
 
-      const data = await res.json()
+    const data = await res.json()
 
-      console.log(data)
+    setVideos(prev => [...prev, ...(data.videos || [])])
+    setNextPageToken(data.nextPageToken)
 
-      setVideos(prev => [...prev, ...(data.videos || [])])
-
-      setNextPageToken(data.nextPageToken)
-
-      console.log(data.nextPageToken)
-
-      setLoading(false)
-    }
+    setLoading(false)
+  }
 
   useEffect(() => {
-    const fet = async()=>{
-       await fetchVideos()
+    const fet = async () => {
+      await fetchVideos()
+
+      // 👇 force minimum 3 sec loading
+      setTimeout(() => {
+        setInitialLoading(false)
+      }, 3000)
     }
     fet()
   }, [])
@@ -40,12 +41,9 @@ const Home = () => {
   useEffect(() => {
 
     const observer = new IntersectionObserver(entries => {
-
       if (entries[0].isIntersecting && nextPageToken && !loading) {
-        setLoading(true)
         fetchVideos(nextPageToken)
       }
-
     })
 
     if (loaderRef.current) {
@@ -55,6 +53,15 @@ const Home = () => {
     return () => observer.disconnect()
 
   }, [nextPageToken, loading])
+
+  // 🔥 FULL SCREEN LOADER (first time only)
+  if (initialLoading) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-black">
+        <div className="w-12 h-12 border-4 border-gray-700 border-t-white rounded-full animate-spin"></div>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-[#0f0f0f] text-white font-sans pb-12">
@@ -66,7 +73,8 @@ const Home = () => {
           ))}
         </div>
 
-        {loading && (
+        {/* 🔄 infinite scroll loader */}
+        {loading && !initialLoading && (
           <div className="flex justify-center items-center py-6 w-full">
             <div className="w-8 h-8 border-4 border-[#272727] border-t-[#aaaaaa] rounded-full animate-spin"></div>
           </div>
