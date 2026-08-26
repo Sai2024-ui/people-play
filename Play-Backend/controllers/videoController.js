@@ -121,41 +121,45 @@ const getVideoDetails = async (req, res) => {
 
 }
 
-const getHomeVideos = async (req, res) =>{
-    const pageToken = req.query.pageToken || ""
+const getHomeVideos = async (req, res) => {
+  const pageToken = req.query.pageToken || ""
+  const lang = req.query.lang || "telugu" 
 
-    try{
-        const response = await axios.get(
-            "https://www.googleapis.com/youtube/v3/videos",{
-                params: {
-                    part: "snippet,statistics",
-                    chart: "mostPopular",
-                    regionCode: "IN",
-                    maxResults: 20,
-                    pageToken: pageToken,
-                    key: process.env.YOUTUBE_API_KEY
-                }
-            }
-        )
+  try {
+    const response = await axios.get(
+      "https://www.googleapis.com/youtube/v3/search",
+      {
+        params: {
+          part: "snippet",
+          q: `${lang} songs OR ${lang} videos`,
+          type: "video",
+          maxResults: 20,
+          pageToken: pageToken,
+          key: process.env.YOUTUBE_API_KEY
+        }
+      }
+    )
 
-        const videos = response.data.items.map((item) => ({
-            videoId: item.id,
-            title: item.snippet.title,
-            thumbnail: item.snippet.thumbnails.medium.url,
-            channel: item.snippet.channelTitle,
-            views: item.statistics.viewCount,
-            publishedAt: item.snippet.publishedAt
-        }))
-        res.json({videos,
-            nextPageToken: response.data.nextPageToken
+    const videos = response.data.items.map((item) => ({
+      videoId: item.id.videoId,
+      title: item.snippet.title,
+      thumbnail: item.snippet.thumbnails.medium.url,
+      channel: item.snippet.channelTitle,
+      publishedAt: item.snippet.publishedAt
+    }))
+
+    res.json({
+      videos,
+      nextPageToken: response.data.nextPageToken
     })
-    }catch(error){
-      console.log(error.message)
-      res.json({
-        videos: [],
-        error: "YouTube API quota exceeded"
-      })
-    }
+
+  } catch (error) {
+    console.log(error.message)
+    res.json({
+      videos: [],
+      error: "Failed to fetch home videos"
+    })
+  }
 }
 
 const getTrendingVideos = async(req, res) =>{
