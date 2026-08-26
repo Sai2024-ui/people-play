@@ -4,11 +4,12 @@ import VideoCard from "./VideoCard"
 const Trending = () => {
   const [videos, setVideos] = useState([]);
   const [apiError, setApiError] = useState(false);
+  const BackendURL = import.meta.env.VITE_API_URL || "http://localhost:5000"
 
   useEffect(() => {
     const fetchVideos = async () => {
       try {
-        const res = await fetch("http://localhost:5000/videos/trending");
+        const res = await fetch(`${BackendURL}/videos/trending`);
         const data = await res.json();
         // Protection against API Quota limit errors
         if (data.error || !data.videos) setApiError(true);

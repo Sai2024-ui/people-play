@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"npm run dev --prefix Play-Backend\" \"npm run dev --prefix Play-Frontend\""
+    "dev": "concurrently \"npm run dev --prefix Play-Backend\" \"npm run dev --prefix Play-Frontend\"",
+    "build": "npm run build --prefix Play-Frontend"
   },
   "devDependencies": {
     "concurrently": "^9.2.4"

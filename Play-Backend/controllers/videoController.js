@@ -16,7 +16,7 @@ const getMusicVideos = async (req, res) => {
           regionCode: "IN",
           maxResults: 20,
           pageToken: pageToken,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )
@@ -55,7 +55,7 @@ const searchVideos = async (req, res) => {
           maxResults: 20,
           type: "video",
           pageToken: pageToken,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )
@@ -91,7 +91,7 @@ const getVideoDetails = async (req, res) => {
         params: {
           part: "snippet,statistics",
           id: videoId,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )
@@ -135,7 +135,7 @@ const getHomeVideos = async (req, res) => {
           type: "video",
           maxResults: 20,
           pageToken: pageToken,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )
@@ -175,7 +175,7 @@ try{
         regioncode: "IN",
         maxResults:20,
         pageToken: pageToken,
-        key: process.env.YOUTUBE_API_KEY
+        key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
       }
     }
   )
@@ -213,7 +213,7 @@ const getNewsVideos = async (req, res) => {
           regionCode: "IN",
           maxResults: 20,
           pageToken: pageToken,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )
@@ -251,7 +251,7 @@ const getLanguageVideos = async (req, res) => {
           type: "video",
           maxResults: 20,
           pageToken: pageToken,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )
@@ -285,7 +285,7 @@ const getRelatedVideos = async (req, res) => {
         params: {
           part: "snippet",
           id: videoId,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )
@@ -304,7 +304,7 @@ const getRelatedVideos = async (req, res) => {
           q: title,
           type: "video",
           maxResults: 10,
-          key: process.env.YOUTUBE_API_KEY
+          key: process.env.API_KEY || process.env.YOUTUBE_API_KEY
         }
       }
     )

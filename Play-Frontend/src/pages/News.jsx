@@ -5,12 +5,12 @@ const News = () => {
 
   const [videos, setVideos] = useState([])
   const [apiError, setApiError] = useState(false)
-
+  const BackendURL = import.meta.env.VITE_API_URL || "http://localhost:5000"
   useEffect(() => {
 
     const fetchVideos = async () => {
       try{
-        const res = await fetch("http://localhost:5000/videos/news")
+        const res = await fetch(`${BackendURL}/videos/news`)
         const data = await res.json()
         if (data.error || !data.videos) setApiError(true);
         else setVideos(data.videos);

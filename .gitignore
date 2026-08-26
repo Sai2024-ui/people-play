@@ -1,8 +1,9 @@
 node_modules/
-play-frontend/node_modules/
-play-backend/node_modules/
+Play-Frontend/node_modules/
+Play-Backend/node_modules/
 
 .env
+.env.*
 dist
 build
 .vite

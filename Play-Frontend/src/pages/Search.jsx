@@ -13,11 +13,12 @@ const Search = () => {
   const query = new URLSearchParams(location.search).get("q")
 
   // useEffect(() => {
+  const BackendURL = import.meta.env.VITE_API_URL || "http://localhost:5000"
 
     const fetchVideos = async (token = "") => {
       setLoading(true)
       const res = await fetch(
-        `http://localhost:5000/videos/search?q=${query}&pageToken=${token}`
+        `${BackendURL}/videos/search?q=${query}&pageToken=${token}`
       )
       const data = await res.json()
       setVideos(prev => [...prev, ...(data.videos || [])])

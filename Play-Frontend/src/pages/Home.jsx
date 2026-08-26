@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef } from "react"
 import VideoCard from "./VideoCard"
 
-const Home = () => {
 
+const Home = () => {
+  const BackendURL = import.meta.env.VITE_API_URL || "http://localhost:5000"
   const [videos, setVideos] = useState([])
   const [nextPageToken, setNextPageToken] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -15,7 +16,7 @@ const Home = () => {
     setLoading(true)
 
     const res = await fetch(
-      `http://localhost:5000/videos/home?pageToken=${token}`
+      `${BackendURL}/videos/home?pageToken=${token}`
     )
 
     const data = await res.json()

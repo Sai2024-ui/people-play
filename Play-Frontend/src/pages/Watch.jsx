@@ -7,13 +7,14 @@ const Watch = () => {
   const { id } = useParams()
   const [videoRed, setVideoRed] = useState(null)
   const [videos, setVideos] = useState([])
+  const BackendURL = import.meta.env.VITE_API_URL || "http://localhost:5000"
 
   useEffect(() => {
 
   const fetchVideos = async () => {
     try {
       const res = await fetch(
-        `http://localhost:5000/videos/related/${id}`
+        `${BackendURL}/videos/related/${id}`
       )
       const data = await res.json()
       setVideos(data?.videos || [])
@@ -27,7 +28,7 @@ const Watch = () => {
 
 useEffect(()=>{
   const fetchVideoDetails = async() =>{
-    const resp = await fetch(`http://localhost:5000/videos/${id}`)
+    const resp = await fetch(`${BackendURL}/videos/${id}`)
     const data = await resp.json()
     setVideoRed(data)
   }

@@ -4,12 +4,12 @@ import VideoCard from "./VideoCard"
 const Music = () => {
   const [videos, setVideos] = useState([])
   const [apiError, setApiError] = useState(false)
-
+  const BackendURL = import.meta.env.VITE_API_URL || "http://localhost:5000"
   useEffect(() => {
 
     const fetchVideos = async () => {
       try{
-        const res = await fetch("http://localhost:5000/videos/music")
+        const res = await fetch(`${BackendURL}/videos/music`)
         const data = await res.json()
         // setVideos(data.videos)
         if (data.error || !data.videos) setApiError(true);
